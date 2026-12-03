@@ -382,26 +382,27 @@
       margin-top: 36px;
       padding-top: 18px;
       border-top: 1px solid var(--border);
-      text-align: center;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
       color: var(--muted);
-      font-size: 0.8rem;
+      font-size: 0.82rem;
     }
     footer a {
       color: var(--accent);
       text-decoration: none;
+      margin-left: 12px;
     }
   </style>
 </head>
 <body>
   <div class="container">
     <nav class="topnav">
-      <a href="https://gazozzy.github.io/" class="brand" style="padding:0; border:none;">FinMath Tools</a>
-      <a href="https://gazozzy.github.io/">All Tools</a>
-      <a href="https://gazozzy.github.io/compound-calculator/">Compound</a>
-      <a href="https://gazozzy.github.io/loan-payoff-calculator/">Loan</a>
-      <a href="https://gazozzy.github.io/fire-calculator/">FIRE</a>
-      <a href="https://gazozzy.github.io/salary-calculator/">Salary</a>
-      <a href="https://gazozzy.github.io/credit-card-calculator/">Credit Card</a>
+      <a href="/" class="brand" style="padding:0; border:none; color:var(--text); text-decoration:none; font-size:0.95rem; font-weight:800;">FinMath Tools</a>
+      <a href="/" class="nav-link">All Tools</a>
+      <a href="/about.html" class="nav-link">About</a>
+      <a href="/contact.html" class="nav-link">Contact</a>
     </nav>
 
     <header>
