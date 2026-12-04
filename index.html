@@ -39,10 +39,10 @@
       },
       {
         "@type": "Question",
-        "name": "What is the 4% Safe Withdrawal Rate (SWR) rule?",
+        "name": "Is the 4% Safe Withdrawal Rate (SWR) rule still safe for early retirement?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Based on the Trinity Study, the 4% rule suggests you can withdraw 4% of your initial portfolio in year one of retirement and adjust that dollar amount for inflation each subsequent year with a historically high probability of lasting at least 30 years. Early retirees planning for 40–50+ years often use a more conservative 3.25% to 3.5% rate."
+          "text": "Based on the Trinity Study, the 4% rule was historically tested over 30-year retirement horizons. If you plan to retire early and rely on your portfolio for 40 to 50+ years, using a more conservative 3.25% to 3.5% withdrawal rate—or adopting flexible spending guardrails—provides a much wider safety margin."
         }
       },
       {
@@ -50,7 +50,7 @@
         "name": "Why does this calculator use Real Return instead of Nominal Return?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Using the inflation-adjusted real return keeps every number—your FIRE target, monthly savings, and future balances—in today's purchasing power, so you do not have to guess what your living expenses will look like in inflated future dollars."
+          "text": "Using the Fisher inflation-adjusted real return keeps every number—your FIRE target, monthly savings, and future balances—expressed in today's purchasing power, so you do not have to guess what your living expenses will look like in inflated future dollars."
         }
       },
       {
@@ -58,7 +58,15 @@
         "name": "What has a bigger impact on reaching FIRE faster: higher returns or higher savings?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "In the first 5 to 10 years, your monthly savings rate and lowering annual expenses have a much larger impact because lower expenses simultaneously let you invest more today and reduce the final FIRE number you need to hit."
+          "text": "In the first 5 to 15 years, your savings rate and lowering annual expenses have a much larger impact than chasing higher returns. Cutting expenses creates a double-leverage effect: it frees up more cash to invest every month while permanently shrinking the final FIRE portfolio you need to accumulate."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do early retirees access retirement accounts before age 59.5 without penalties?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Common penalty-free bridges include drawing from a taxable brokerage account first, withdrawing Roth IRA contributions, setting up a 5-year Roth Conversion Ladder, using the Rule of 55 for an eligible employer 401(k), or electing Rule 72(t) Substantially Equal Periodic Payments (SEPP)."
         }
       },
       {
@@ -66,7 +74,15 @@
         "name": "Does this simulator include pensions, Social Security, or taxes?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "No. To account for taxes in retirement, include estimated taxes inside your Annual Retirement Expenses input. If you expect guaranteed pension income, subtract that annual amount from your required retirement expenses."
+          "text": "No. To account for taxes and healthcare in retirement, include estimated taxes and insurance premiums inside your Annual Retirement Expenses input. If you expect guaranteed pension or Social Security income, you can subtract that annual amount from your required retirement expenses or treat it as an extra safety cushion."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What if I want to downshift my career before hitting Full FIRE?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "If you want to stop saving for retirement while covering current bills with work, explore Coast FIRE. If you prefer working part-time while drawing a smaller safe withdrawal from your portfolio, explore Barista FIRE."
         }
       }
     ]
@@ -92,11 +108,9 @@
       color: var(--text);
       line-height: 1.6;
       padding: 20px 16px 48px;
+      -webkit-font-smoothing: antialiased;
     }
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
-    }
+    .container { max-width: 960px; margin: 0 auto; }
     .topnav {
       display: flex;
       gap: 10px;
@@ -111,9 +125,10 @@
       font-size: 0.95rem;
       color: var(--text);
       margin-right: auto;
+      text-decoration: none;
       letter-spacing: 0.02em;
     }
-    .topnav a {
+    .topnav a.nav-link {
       text-decoration: none;
       font-size: 0.85rem;
       font-weight: 600;
@@ -123,44 +138,25 @@
       border: 1px solid transparent;
       transition: all 0.15s ease;
     }
-    .topnav a:hover {
-      color: var(--text);
-      border-color: var(--border);
-    }
-    .topnav a.active {
-      color: #0f172a;
-      background: var(--accent);
-    }
-    header {
-      margin-bottom: 24px;
-    }
-    header h1 {
-      font-size: 1.7rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-    header p {
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
+    .topnav a.nav-link:hover { color: var(--text); border-color: var(--border); }
+    .topnav a.nav-link.active { color: #0f172a; background: var(--accent); }
+    header { margin-bottom: 24px; }
+    header h1 { font-size: 1.7rem; font-weight: 700; margin-bottom: 6px; }
+    header p { color: var(--muted); font-size: 0.95rem; }
     .grid {
       display: grid;
       grid-template-columns: 1fr 1.15fr;
       gap: 20px;
       margin-bottom: 32px;
     }
-    @media (max-width: 780px) {
-      .grid { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 780px) { .grid { grid-template-columns: 1fr; } }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 20px;
     }
-    .form-group {
-      margin-bottom: 14px;
-    }
+    .form-group { margin-bottom: 14px; }
     .form-group label {
       display: block;
       font-size: 0.85rem;
@@ -177,20 +173,9 @@
       border-radius: 8px;
       font-size: 1rem;
     }
-    .form-group input:focus, .form-group select:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
-    .row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-    .divider {
-      border: 0;
-      border-top: 1px solid var(--border);
-      margin: 16px 0;
-    }
+    .form-group input:focus, .form-group select:focus { outline: none; border-color: var(--accent); }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .divider { border: 0; border-top: 1px solid var(--border); margin: 16px 0; }
     .section-tag {
       font-size: 0.78rem;
       text-transform: uppercase;
@@ -219,38 +204,23 @@
       margin-top: 4px;
       line-height: 1.2;
     }
-    .hero-result .sub {
-      font-size: 0.88rem;
-      color: var(--accent);
-      margin-top: 6px;
-    }
+    .hero-result .sub { font-size: 0.88rem; color: var(--accent); margin-top: 6px; }
     .stats {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
       margin-bottom: 18px;
     }
-    @media (max-width: 500px) {
-      .stats { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 500px) { .stats { grid-template-columns: 1fr; } }
     .stat-box {
       background: var(--card-2);
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 12px;
     }
-    .stat-box .s-label {
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-    .stat-box .s-val {
-      font-size: 1.05rem;
-      font-weight: 700;
-      margin-top: 2px;
-    }
-    .bar-wrap {
-      margin-bottom: 18px;
-    }
+    .stat-box .s-label { font-size: 0.78rem; color: var(--muted); }
+    .stat-box .s-val { font-size: 1.05rem; font-weight: 700; margin-top: 2px; }
+    .bar-wrap { margin-bottom: 18px; }
     .bar-labels {
       display: flex;
       justify-content: space-between;
@@ -273,62 +243,33 @@
       border: 1px solid var(--border);
       border-radius: 8px;
     }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.84rem;
-    }
-    th, td {
-      padding: 8px 10px;
-      text-align: right;
-      border-bottom: 1px solid var(--border);
-    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { padding: 8px 10px; text-align: right; border-bottom: 1px solid var(--border); }
     th:first-child, td:first-child { text-align: left; }
-    th {
-      background: var(--card-2);
-      color: var(--muted);
-      position: sticky;
-      top: 0;
-    }
-    .note {
-      margin-top: 12px;
-      font-size: 0.8rem;
-      color: var(--warn);
-    }
+    th { background: var(--card-2); color: var(--muted); position: sticky; top: 0; }
+    .note { margin-top: 12px; font-size: 0.8rem; color: var(--warn); }
     .hidden { display: none; }
-    .content-section {
-      margin-top: 28px;
-    }
-    .content-section h2 {
-      font-size: 1.3rem;
-      margin-bottom: 12px;
-      color: var(--text);
-    }
-    .content-section p {
-      color: var(--muted);
-      font-size: 0.94rem;
-      margin-bottom: 12px;
-    }
-    .formula-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin-top: 14px;
-    }
-    @media (max-width: 700px) {
-      .formula-grid { grid-template-columns: 1fr; }
-    }
+
+    /* Editorial & Educational Sections */
+    .content-section { margin-top: 28px; }
+    .content-section h2 { font-size: 1.32rem; margin-bottom: 12px; color: var(--text); }
+    .content-section h3 { font-size: 1.02rem; margin-top: 18px; margin-bottom: 8px; color: var(--accent); }
+    .content-section p { color: var(--muted); font-size: 0.94rem; margin-bottom: 12px; }
+    .content-section p strong, .content-section li strong { color: var(--text); }
+    .content-section ul { margin: 8px 0 16px 20px; color: var(--muted); font-size: 0.93rem; }
+    .content-section li { margin-bottom: 8px; }
+    .content-section a { color: var(--accent); text-decoration: none; }
+    .content-section a:hover { text-decoration: underline; }
+
+    .formula-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+    @media (max-width: 700px) { .formula-grid { grid-template-columns: 1fr; } }
     .formula-box {
       background: var(--card-2);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 14px 16px;
+      padding: 16px;
     }
-    .formula-box h3 {
-      font-size: 0.95rem;
-      color: var(--accent);
-      margin-bottom: 6px;
-    }
+    .formula-box h3 { font-size: 0.95rem; color: var(--accent); margin-top: 0; margin-bottom: 6px; }
     .formula-box code {
       display: block;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -340,12 +281,105 @@
       margin: 8px 0;
       overflow-x: auto;
     }
-    .faq-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 12px;
+
+    /* Side-by-Side Scenario Comparison */
+    .scenario-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 14px;
     }
+    @media (max-width: 700px) { .scenario-grid { grid-template-columns: 1fr; } }
+    .scenario-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+    }
+    .scenario-card.optimized { border-color: rgba(34, 197, 94, 0.5); }
+    .scenario-tag {
+      display: inline-block;
+      font-size: 0.73rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .scenario-tag.base { background: rgba(56, 189, 248, 0.12); color: var(--accent); }
+    .scenario-tag.opt { background: rgba(34, 197, 94, 0.14); color: var(--accent-2); }
+    .scenario-card h3 { margin-top: 0; font-size: 1.02rem; color: var(--text); margin-bottom: 10px; }
+    .scenario-list { list-style: none; margin: 0 !important; padding: 0; font-size: 0.88rem; }
+    .scenario-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.55);
+      margin-bottom: 0;
+    }
+    .scenario-list li:last-child { border-bottom: none; padding-top: 9px; }
+    .scenario-result { font-size: 1.05rem; font-weight: 800; color: var(--accent); }
+    .scenario-card.optimized .scenario-result { color: var(--accent-2); }
+
+    /* SWR Multipliers Strip */
+    .swr-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+    @media (max-width: 720px) { .swr-grid { grid-template-columns: repeat(2, 1fr); } }
+    .swr-tile {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 13px;
+    }
+    .swr-tile .rate { font-size: 1.15rem; font-weight: 800; color: var(--accent); }
+    .swr-tile .mult { font-size: 0.82rem; font-weight: 700; color: var(--text); margin: 2px 0 5px; }
+    .swr-tile .desc { font-size: 0.79rem; color: var(--muted); line-height: 1.4; }
+
+    /* Savings Rate Benchmark Table */
+    .bench-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-top: 14px;
+    }
+    .bench-table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+    .bench-table th, .bench-table td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .bench-table th { background: var(--card-2); color: var(--text); font-weight: 600; }
+    .bench-table td:first-child { color: var(--accent); font-weight: 700; }
+    .bench-table td:nth-child(2) { color: var(--text); font-weight: 700; }
+    .bench-table tr:last-child td { border-bottom: none; }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    @media (max-width: 700px) { .related-grid { grid-template-columns: 1fr; } }
+    .related-card {
+      display: block;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      text-decoration: none !important;
+      transition: border-color 0.15s ease;
+    }
+    .related-card:hover { border-color: var(--accent); }
+    .related-card strong { display: block; color: var(--accent); font-size: 0.93rem; margin-bottom: 4px; }
+    .related-card span { display: block; color: var(--muted); font-size: 0.83rem; line-height: 1.45; }
+
+    .faq-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
     details {
       background: var(--card-2);
       border: 1px solid var(--border);
@@ -363,22 +397,9 @@
       align-items: center;
     }
     summary::-webkit-details-marker { display: none; }
-    summary::after {
-      content: "+";
-      color: var(--accent);
-      font-size: 1.2rem;
-      font-weight: 700;
-      margin-left: 12px;
-    }
-    details[open] summary::after {
-      content: "−";
-    }
-    details p {
-      margin-top: 10px;
-      margin-bottom: 0;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
+    summary::after { content: "+"; color: var(--accent); font-size: 1.2rem; font-weight: 700; margin-left: 12px; }
+    details[open] summary::after { content: "−"; }
+    details p { margin-top: 10px; margin-bottom: 0; color: var(--muted); font-size: 0.9rem; }
     footer {
       margin-top: 36px;
       padding-top: 18px;
@@ -390,17 +411,13 @@
       color: var(--muted);
       font-size: 0.82rem;
     }
-    footer a {
-      color: var(--accent);
-      text-decoration: none;
-      margin-left: 12px;
-    }
+    footer a { color: var(--accent); text-decoration: none; margin-left: 12px; }
   </style>
 </head>
 <body>
   <div class="container">
     <nav class="topnav">
-      <a href="/" class="brand" style="padding:0; border:none; color:var(--text); text-decoration:none; font-size:0.95rem; font-weight:800;">FinMath Tools</a>
+      <a href="/" class="brand">FinMath Tools</a>
       <a href="/" class="nav-link">All Tools</a>
       <a href="/about.html" class="nav-link">About</a>
       <a href="/contact.html" class="nav-link">Contact</a>
@@ -515,21 +532,137 @@
     <section class="card content-section">
       <h2>How the FIRE Number &amp; Real Return Math Works</h2>
       <p>
-        Financial Independence is reached when your invested assets can reliably fund your annual living expenses without running out. Instead of projecting inflated future numbers that are hard to interpret, this simulator converts your nominal return into an exact <strong>inflation-adjusted real return</strong> so every figure stays in today's purchasing power.
+        Financial Independence is reached when your invested assets can reliably fund your annual living expenses indefinitely without requiring a paycheck. Rather than projecting inflated future balances that are difficult to interpret, this simulator converts your expected nominal return into an exact <strong>inflation-adjusted real return</strong> so every number stays anchored to today's purchasing power.
       </p>
 
       <div class="formula-grid">
         <div class="formula-box">
           <h3>FIRE Target Formula</h3>
           <code>FIRE Number = Annual Expenses / (SWR / 100)</code>
-          <p>At a 4% Safe Withdrawal Rate, your target is 25× your annual expenses. At a more conservative 3.5% SWR, it rises to 28.6×.</p>
+          <p>At a 4.0% Safe Withdrawal Rate, your target is 25× annual expenses. At a more conservative 3.5% SWR, it rises to 28.6×.</p>
         </div>
         <div class="formula-box">
           <h3>Real Return (Fisher Equation)</h3>
           <code>r_real = ((1 + r_nominal) / (1 + inflation)) − 1</code>
-          <p>More accurate than simple subtraction, the Fisher equation shows the true annual compounding rate of your purchasing power.</p>
+          <p>More accurate than simple subtraction (<em>r − i</em>), the Fisher equation measures the true annual compounding rate of your purchasing power.</p>
         </div>
       </div>
+
+      <h3>Choosing Your Safe Withdrawal Rate (SWR)</h3>
+      <p>
+        Your withdrawal rate sets both your required portfolio multiplier and how resilient your retirement plan is over long horizons:
+      </p>
+      <div class="swr-grid">
+        <div class="swr-tile">
+          <div class="rate">3.0%</div>
+          <div class="mult">33.3× Expenses</div>
+          <div class="desc">Ultra-conservative buffer designed for 50+ year retirements or capital preservation.</div>
+        </div>
+        <div class="swr-tile">
+          <div class="rate">3.5%</div>
+          <div class="mult">28.6× Expenses</div>
+          <div class="desc">Popular standard among early retirees planning for 40–50 year horizons.</div>
+        </div>
+        <div class="swr-tile">
+          <div class="rate">4.0%</div>
+          <div class="mult">25.0× Expenses</div>
+          <div class="desc">Classic Trinity Study benchmark historically tested over 30-year retirements.</div>
+        </div>
+        <div class="swr-tile">
+          <div class="rate">4.5%</div>
+          <div class="mult">22.2× Expenses</div>
+          <div class="desc">Requires flexible spending guardrails or expected future pension/Social Security income.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card content-section">
+      <h2>The Double-Leverage Effect: Why Cutting Expenses Accelerates FIRE</h2>
+      <p>
+        In traditional investing, earning an extra $417/month only boosts your contributions. In FIRE math, trimming <strong>$417/month ($5,000/year)</strong> from your permanent living expenses and investing the difference hits your timeline twice: your monthly investment jumps <em>and</em> your target portfolio drops by <strong>$125,000</strong>.
+      </p>
+
+      <div class="scenario-grid">
+        <div class="scenario-card">
+          <span class="scenario-tag base">Baseline Default</span>
+          <h3>$40,000/yr Spending</h3>
+          <ul class="scenario-list">
+            <li><span>Current Portfolio</span><strong>$25,000</strong></li>
+            <li><span>Monthly Investment</span><strong>$1,500 / mo</strong></li>
+            <li><span>Real Return (8% / 2.5% inf.)</span><strong>5.37% / yr</strong></li>
+            <li><span>Target FIRE Number (4% SWR)</span><strong>$1,000,000</strong></li>
+            <li><span>Time to FIRE</span><span class="scenario-result">24y 9m</span></li>
+          </ul>
+        </div>
+
+        <div class="scenario-card optimized">
+          <span class="scenario-tag opt">Double-Leverage Shift</span>
+          <h3>$35,000/yr Spending (+$417/mo Saved)</h3>
+          <ul class="scenario-list">
+            <li><span>Current Portfolio</span><strong>$25,000</strong></li>
+            <li><span>Monthly Investment</span><strong>$1,917 / mo</strong></li>
+            <li><span>Real Return (8% / 2.5% inf.)</span><strong>5.37% / yr</strong></li>
+            <li><span>Target FIRE Number (4% SWR)</span><strong>$875,000</strong></li>
+            <li><span>Time to FIRE (4y 10m Faster)</span><span class="scenario-result">19y 11m</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card content-section">
+      <h2>Why Your Savings Rate Matters More Than Your Income</h2>
+      <p>
+        When starting from a $0 portfolio, your timeline to Financial Independence depends almost entirely on your <strong>net savings rate</strong>—not whether you earn $60,000 or $200,000. Assuming a <strong>5.37% real annual return</strong> (8% nominal, 2.5% inflation) and a <strong>4.0% SWR</strong>:
+      </p>
+      <div class="bench-wrap">
+        <table class="bench-table">
+          <thead>
+            <tr>
+              <th>Net Savings Rate</th>
+              <th>Years to FIRE (From $0)</th>
+              <th>What It Means in Practice</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>15%</td>
+              <td>40.8 years</td>
+              <td>Traditional career path; standard retirement in your mid-60s.</td>
+            </tr>
+            <tr>
+              <td>25%</td>
+              <td>30.5 years</td>
+              <td>Comfortable early retirement in your early-to-mid 50s.</td>
+            </tr>
+            <tr>
+              <td>35%</td>
+              <td>23.6 years</td>
+              <td>Strong momentum; work becomes optional in your mid-40s.</td>
+            </tr>
+            <tr>
+              <td>50%</td>
+              <td>16.0 years</td>
+              <td>Core FIRE benchmark: every 1 year of work funds 1 full year of living expenses plus compounding.</td>
+            </tr>
+            <tr>
+              <td>65%</td>
+              <td>10.2 years</td>
+              <td>Accelerated FIRE; achievable through high income, geo-arbitrage, or minimalist budgeting.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:12px;">
+        Not sure what your exact net savings rate is today? Measure it in seconds with our <a href="/salary-calculator/">Salary &amp; Savings Rate Calculator</a>.
+      </p>
+
+      <h3>Practical Checklist Before Pulling the Trigger on Early Retirement</h3>
+      <ul>
+        <li><strong>Early Account Access Bridge:</strong> If most of your net worth is in retirement accounts (401(k)/IRA), plan penalty-free access before age 59.5 using taxable brokerage funds, Roth IRA contribution withdrawals, a 5-year Roth Conversion Ladder, or the <a href="/rule-of-55/">Rule of 55</a>.</li>
+        <li><strong>Sequence of Returns Protection:</strong> A major bear market during your first 3–5 years of retirement poses the biggest threat to portfolio survival. Stress-test your withdrawal plan in our <a href="/sequence-of-returns/">Sequence of Returns Risk Simulator</a> and explore flexible guardrails with our <a href="/dynamic-swr/">Dynamic SWR Calculator</a>.</li>
+        <li><strong>Healthcare &amp; Tax Budgeting:</strong> Make sure your <em>Annual Retirement Expenses</em> input includes private/marketplace health insurance premiums and estimated capital gains or income taxes on withdrawals.</li>
+        <li><strong>High-Interest Debt Elimination:</strong> Carrying high-APR debt drags down your savings rate and inflates your required retirement expenses. Model payoff savings in our <a href="/loan-payoff-calculator/">Loan Payoff Simulator</a>.</li>
+      </ul>
     </section>
 
     <section class="card content-section">
@@ -541,20 +674,46 @@
         </details>
         <details>
           <summary>Is the 4% rule still safe for early retirement?</summary>
-          <p>The 4% rule was originally tested over 30-year retirement horizons. If you plan to retire early and live off your portfolio for 40 to 50+ years, testing a more conservative 3.25% to 3.5% withdrawal rate provides an extra margin of safety.</p>
+          <p>The 4% rule was originally tested over 30-year retirement horizons. If you plan to retire early and live off your portfolio for 40 to 50+ years, testing a more conservative 3.25% to 3.5% withdrawal rate—or using flexible spending rules—provides an extra margin of safety.</p>
         </details>
         <details>
           <summary>Why are all table values shown in "Real" terms?</summary>
-          <p>Because $1,000,000 in 25 years will not buy what $1,000,000 buys today. Modeling with real returns assumes your monthly contributions grow with inflation each year and shows your exact purchasing power in today's money.</p>
+          <p>Because $1,000,000 in 25 years will not buy what $1,000,000 buys today. Modeling with real returns assumes your monthly contributions grow with inflation each year and displays your exact purchasing power in today's money.</p>
+        </details>
+        <details>
+          <summary>How does FIRE differ from Coast FIRE, Barista FIRE, and Lean/Fat FIRE?</summary>
+          <p>Traditional FIRE funds 100% of your expenses with zero work. <a href="/coast-fire/">Coast FIRE</a> lets you stop saving for retirement while still covering current bills; <a href="/barista-fire/">Barista FIRE</a> blends part-time income with smaller portfolio withdrawals; and <a href="/lean-vs-fat-fire/">Lean vs. Fat FIRE</a> compares minimalist versus abundant retirement budgets.</p>
+        </details>
+        <details>
+          <summary>How do I account for Social Security, pensions, or rental income?</summary>
+          <p>If you expect reliable, inflation-adjusted income later in retirement (such as Social Security or a pension), you can either leave it out as a built-in safety cushion against bear markets, or subtract the expected annual income from your <em>Annual Retirement Expenses</em> input to model a lower required portfolio.</p>
         </details>
         <details>
           <summary>How can I cut years off my FIRE timeline?</summary>
-          <p>Reducing annual expenses delivers a double boost: it frees up more cash to invest every month and permanently lowers your target FIRE Number. Paying off high-interest debt also helps—check our <a href="https://usefinmath.com/loan-payoff-calculator/" style="color: var(--accent);">Loan Payoff Simulator</a> to see the impact.</p>
+          <p>Reducing annual expenses delivers a double boost: it frees up more cash to invest every month and permanently lowers your target FIRE Number. Paying off high-interest debt also helps—check our <a href="/loan-payoff-calculator/">Loan Payoff Simulator</a> to see the impact.</p>
         </details>
         <details>
           <summary>Should I model nominal growth instead of FIRE?</summary>
-          <p>If you want to project a specific nominal account balance over a fixed number of years without a retirement expense target, use our <a href="https://usefinmath.com/compound-calculator/" style="color: var(--accent);">Compound Growth Simulator</a>.</p>
+          <p>If you want to project a specific nominal account balance over a fixed number of years without a retirement expense target, use our <a href="/compound-calculator/">Compound Growth Simulator</a>.</p>
         </details>
+      </div>
+    </section>
+
+    <section class="card content-section">
+      <h2>Explore Related FIRE &amp; Retirement Simulators</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/coast-fire/">
+          <strong>Coast FIRE Calculator &rarr;</strong>
+          <span>Find the portfolio needed today so compounding alone funds retirement with 0% future savings.</span>
+        </a>
+        <a class="related-card" href="/barista-fire/">
+          <strong>Barista FIRE Calculator &rarr;</strong>
+          <span>See how part-time income shrinks your target portfolio and unlocks semi-retirement years earlier.</span>
+        </a>
+        <a class="related-card" href="/sequence-of-returns/">
+          <strong>Sequence of Returns Risk &rarr;</strong>
+          <span>Stress-test how an early bear market affects portfolio survival during retirement withdrawals.</span>
+        </a>
       </div>
     </section>
 
