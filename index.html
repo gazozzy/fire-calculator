@@ -4,6 +4,7 @@
   <meta name="google-site-verification" content="3sCGxQMsgKL8AfselrK3Y4nYBHWYjf7Af1e7hR-f0sU" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.ico" />
   <title>FIRE &amp; Early Retirement Calculator — Safe Withdrawal Rate Simulator</title>
   <meta name="description" content="Calculate your exact FIRE number and how many years until financial independence using the 4% rule, real inflation-adjusted returns, and monthly savings." />
   <link rel="canonical" href="https://usefinmath.com/fire-calculator/" />
@@ -763,11 +764,13 @@
       const swr = Math.max(0.5, Math.min(20, parseFloat(els.swr.value) || 4));
       const P = Math.max(0, parseFloat(els.portfolio.value) || 0);
       const PMT = Math.max(0, parseFloat(els.monthly.value) || 0);
-      const rNom = (parseFloat(els.returnRate.value) || 0) / 100;
-      const inf = (parseFloat(els.inflation.value) || 0) / 100;
+      const rawRet = parseFloat(els.returnRate.value);
+      const rNom = Math.max(-0.99, Math.min(1, (Number.isFinite(rawRet) ? rawRet : 0) / 100));
+      const rawInf = parseFloat(els.inflation.value);
+      const inf = Math.max(-0.5, Math.min(1, (Number.isFinite(rawInf) ? rawInf : 0) / 100));
 
       const fireNumber = expenses / (swr / 100);
-      const rRealAnnual = ((1 + rNom) / (1 + inf)) - 1;
+      const rRealAnnual = Math.max(-0.99, ((1 + rNom) / (1 + inf)) - 1);
       const rRealMonthly = Math.pow(1 + rRealAnnual, 1 / 12) - 1;
 
       els.warn.classList.add("hidden");
@@ -793,6 +796,10 @@
         els.heroLabel.textContent = "Time to Financial Independence";
         els.heroValue.textContent = "Never";
         els.heroSub.textContent = "Increase monthly investment or expected return above inflation.";
+        els.barP.style.width = P > 0 ? "100%" : "0%";
+        els.barI.style.width = "0%";
+        els.lblP.textContent = P > 0 ? "Contributions: 100%" : "Contributions: 0%";
+        els.lblI.textContent = "Real Growth: 0%";
         els.tbody.innerHTML = "";
         return;
       }
