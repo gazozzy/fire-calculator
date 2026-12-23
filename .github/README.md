@@ -13,5 +13,5 @@ A free Financial Independence, Retire Early (FIRE) simulator that runs **100% cl
 
 ## Links
 
-- [UseFinMath.com — All 35 Financial Calculators](https://usefinmath.com/)
+- [UseFinMath.com — All Financial Calculators](https://usefinmath.com/)
 - [Guide: Dynamic SWR Guardrails vs. the 4% Rule](https://usefinmath.com/guides/dynamic-swr-guardrails-vs-4-percent-rule/)
